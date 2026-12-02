@@ -150,6 +150,20 @@ type RolePt = Pick<Role, "company" | "summary" | "results" | "area" | "sector" |
 /** Textos de cada empregador, na mesma ordem de `career` em portfolio.ts (do mais recente ao mais antigo). */
 export const careerText: RolePt[] = [
   {
+    company: "Quality Digital",
+    summary:
+      "Engenharia de IA em uma consultoria de tecnologia: sistemas multiagente com Agno e agentes Hermes, levados do protótipo à produção com recuperação de contexto, avaliação, observabilidade e controle de custo.",
+    results: ["Agentes de IA saindo do protótipo para a produção em um só fluxo de engenharia, com avaliação e observabilidade embutidas.", "Padrões de agentes reutilizáveis (ferramentas, memória, bases de conhecimento) compartilhados entre projetos de clientes."],
+    area: "Engenharia de IA",
+    sector: "Consultoria de tecnologia",
+    highlights: [
+      "Sistemas multiagente com Agno: agentes, times, ferramentas, memória e bases de conhecimento com RAG.",
+      "Agentes Hermes em produção: chamada de ferramentas, integrações MCP, skills e tarefas longas.",
+      "Soluções com LLM, RAG e bancos vetoriais, com avaliação, rastreamento e controle de custo de tokens.",
+      "Agentes integrados a pipelines de dados (Python, SQL, Airflow), com CI/CD para prompts, modelos e agentes.",
+    ],
+  },
+  {
     company: "Drogasil",
     summary:
       "Engenharia de dados e IA para uma das maiores redes de farmácias do Brasil: pipelines, modelos e agentes de IA entregues em um só fluxo de engenharia, com governança e qualidade de dados embutidas.",

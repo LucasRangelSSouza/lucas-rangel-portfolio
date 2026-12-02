@@ -210,6 +210,25 @@ export type Role = {
 /** Employment history from the resume, newest first. */
 export const career: Role[] = [
   {
+    company: "Quality Digital",
+    short: "Quality",
+    logo: "/logos/quality.svg",
+    summary:
+      "AI engineering at a technology consultancy: multi-agent systems built with Agno and Hermes agents, taken from prototype to production with retrieval, evaluation, observability and cost control.",
+    results: ["AI agents moving from prototype to production in one engineering flow, with evaluation and observability built in.", "Reusable agent patterns (tools, memory, knowledge bases) shared across client projects."],
+    start: "2025-09",
+    end: null,
+    area: "AI engineering",
+    sector: "Technology consulting",
+    highlights: [
+      "Multi-agent systems with Agno: agents, teams, tools, memory and knowledge bases with RAG.",
+      "Hermes agents in production: tool calling, MCP integrations, skills and long-running tasks.",
+      "LLM, RAG and vector-database solutions with evaluation, tracing and token-cost control.",
+      "Agents wired into data pipelines (Python, SQL, Airflow) with CI/CD for prompts, models and agents.",
+    ],
+    stack: ["Agno", "Hermes", "Python", "LLM", "RAG", "MCP"],
+  },
+  {
     company: "Drogasil",
     short: "Drogasil",
     logo: "/logos/drogasil.svg",
@@ -217,7 +236,7 @@ export const career: Role[] = [
       "Data and AI engineering for one of Brazil's largest pharmacy chains: pipelines, models and AI agents delivered in one engineering flow, with governance and data quality built in.",
     results: ["Pipelines, models and AI agents evolving together in one integrated engineering flow.", "Stronger governance, cataloguing and monitoring of data quality."],
     start: "2024-12",
-    end: null,
+    end: "2025-08",
     area: "Data and AI engineering",
     sector: "Retail",
     highlights: [
