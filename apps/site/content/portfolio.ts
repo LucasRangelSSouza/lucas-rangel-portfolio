@@ -10,7 +10,7 @@ import articleCatalog from "./articles.json";
 export const profile = {
   name: "Lucas Rangel Soares de Souza",
   shortName: "Lucas Rangel",
-  role: "AI Specialist",
+  role: "AI Engineer",
   email: "lucas.rangel@outlook.com",
   github: "https://github.com/LucasRangelSSouza",
   linkedin: "https://www.linkedin.com/in/lucas-rangel-s-souza/",
@@ -29,6 +29,69 @@ export const stats = [
   { value: String(articleCatalog.length), label: "research and technical articles published" },
   { value: "20+", label: "companies served" },
 ] as const;
+
+export type Product = {
+  id: string;
+  name: string;
+  /** One line under the name. */
+  kind: string;
+  summary: string;
+  /** How it is built, one statement per line. */
+  tech: string[];
+  stack: string[];
+  href: string;
+};
+
+/** Products Lucas created and owns (Rangel Tech), in production with paying customers or open to sign-up. */
+export const products: Product[] = [
+  {
+    id: "cerebro",
+    name: "Cérebro Pro (Segundo Cérebro)",
+    kind: "Personal AI agent · desktop and web",
+    summary:
+      "An AI agent that works for the customer on their own computer and in the browser: it browses sites, answers WhatsApp and Instagram, runs scheduled workflows and creates images, video and voice.",
+    tech: [
+      "Electron desktop app with the Hermes agent underneath: tool calling, MCP servers, skills, memory and long-running tasks, plus remote access from any browser.",
+      "Own LLM serving: Qwen (27B) on vLLM behind an OpenAI-compatible API, with FP8 weights, speculative decoding and a request queue on rented GPUs.",
+      "A GPU watchdog that rents cheaper machines, tests them on its own and fails over when the serving GPU drops.",
+      "An invisible model router: Qwen does most of the work, frontier models only plan the hard requests, and refusals fall back to Qwen.",
+      "Media and voice: image and video generation, local voice cloning (OpenVoice, XTTS) and Whisper transcription.",
+      "Plans, checkout webhooks and a cloud VM provisioned per customer.",
+    ],
+    stack: ["Hermes", "Qwen", "vLLM", "MCP", "Electron", "FastAPI", "Postgres"],
+    href: "https://brain.rangeltech.net",
+  },
+  {
+    id: "luar",
+    name: "LUAR",
+    kind: "Omnichannel service platform with AI agents",
+    summary:
+      "One inbox for WhatsApp, Instagram and other channels where niche AI agents answer customers and hand the conversation to a person when needed.",
+    tech: [
+      "Agent kernel on FastAPI and LangGraph with ephemeral runtimes per conversation.",
+      "Multi-tenant model gateway: each company connects its own model providers.",
+      "Queues, Kanban and a super-admin console on a Chatwoot-based inbox.",
+      "Release-only deploys through one central infrastructure repository.",
+    ],
+    stack: ["LangGraph", "FastAPI", "Chatwoot", "Docker"],
+    href: "https://luar.rangeltech.net",
+  },
+  {
+    id: "caixai",
+    name: "Caixaí",
+    kind: "Point of sale and ERP for small retail",
+    summary:
+      "Point of sale, stock, orders, staff and finance for shops, restaurants and pharmacies, working offline at the counter and in the cloud with the same rules.",
+    tech: [
+      "TypeScript end to end: one API (Hono, Kysely) runs in the cloud on Postgres with row-level security and on the desktop (Tauri) on SQLite, with sync.",
+      "Brazilian fiscal documents checked against the official validators.",
+      "Card payments on Smart POS terminals integrated into the sale.",
+      "An AI assistant through the same model gateway as Cérebro Pro.",
+    ],
+    stack: ["TypeScript", "Tauri", "Hono", "Postgres", "SQLite"],
+    href: "https://caixai.rangeltech.net",
+  },
+];
 
 /** Every project is running or published; the badge says so. */
 export type EvidenceState = "Live";

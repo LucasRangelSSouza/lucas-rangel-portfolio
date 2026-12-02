@@ -13,6 +13,7 @@ import {
   education,
   engagements,
   languages,
+  products,
   profile,
   projects,
   stats,
@@ -77,6 +78,7 @@ export function Home({ lang = "en" }: { lang?: Lang }) {
   const engagementList = isPt ? pt.engagements : engagements;
   const educationList = isPt ? pt.education : education;
   const languageList = isPt ? pt.languages : languages;
+  const productList = isPt ? products.map((p) => ({ ...p, ...pt.productText.find((x) => x.id === p.id)! })) : products;
   const base = isPt ? "/pt/" : "/";
   return (
     <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
@@ -137,8 +139,54 @@ export function Home({ lang = "en" }: { lang?: Lang }) {
           ))}
         </dl>
 
+        {/* Products Lucas created and owns. */}
+        <section id="products" aria-labelledby="products-title" className={`${section} mt-[72px] md:mt-24`}>
+          <Reveal>
+            <p className={eyebrow}>{isPt ? "PRODUTOS QUE CRIEI" : "PRODUCTS I BUILT"}</p>
+            <h2 id="products-title" className={heading}>
+              {isPt ? "Criador e dono de produtos de IA em produção." : "Creator and owner of AI products in production."}
+            </h2>
+            <p className={lead}>
+              {isPt
+                ? "Produtos da Rangel Tech que eu desenhei, construí e opero: agentes, servidor de LLM próprio e sistemas de negócio com IA."
+                : "Rangel Tech products I designed, built and operate: agents, my own LLM serving and business systems with AI."}
+            </p>
+          </Reveal>
+          <ul className="mt-12 grid gap-4 lg:grid-cols-3">
+            {productList.map((product) => (
+              <li key={product.id} className="flex">
+                <Card className={`flex w-full flex-col p-6 ${liftOnHover}`}>
+                  <p className="font-mono text-[12px] font-medium uppercase leading-snug tracking-[0.06em] text-accent">{product.kind}</p>
+                  <h3 className="mb-2 mt-2 text-xl font-bold">{product.name}</h3>
+                  <p className="text-[15px] leading-relaxed text-muted">{product.summary}</p>
+                  <ul className="mt-4 grid gap-2 border-t border-line pt-4 text-sm leading-relaxed">
+                    {product.tech.map((line) => (
+                      <li key={line} className="flex gap-2">
+                        <span aria-hidden className="mt-[9px] size-1 flex-none rounded-full bg-accent" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t.stack}>
+                    {product.stack.map((tool) => (
+                      <li key={tool} className="rounded-full bg-paper px-2.5 py-1 font-mono text-[12px] text-muted">
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-6">
+                    <SmartLink lang={lang} href={product.href} className={inlineLink}>
+                      {product.href.replace("https://", "")} <ArrowUpRight size={15} aria-hidden className="flex-none" />
+                    </SmartLink>
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* Live demos: one card per running service. */}
-        <section id="demos" aria-labelledby="demos-title" className={`${section} mt-[72px] md:mt-24`}>
+        <section id="demos" aria-labelledby="demos-title" className={section}>
           <Reveal>
             <p className={eyebrow}>{t.tryIt}</p>
             <h2 id="demos-title" className={heading}>

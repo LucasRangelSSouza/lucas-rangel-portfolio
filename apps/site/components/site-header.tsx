@@ -4,6 +4,7 @@ export function SiteHeader({ lang = "en" }: { lang?: Lang }) {
   const t = ui[lang];
   const base = lang === "pt" ? "/pt/" : "/";
   const navItems = [
+    [`${base}#products`, t.nav.products],
     [`${base}#demos`, t.nav.demos],
     [`${base}#work`, t.nav.work],
     [`${base}#career`, t.nav.career],

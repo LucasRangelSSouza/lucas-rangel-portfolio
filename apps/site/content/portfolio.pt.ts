@@ -9,8 +9,50 @@ import type { Degree, Demo, Role } from "./portfolio";
 export const profile = {
   summary:
     "Construo plataformas de dados e sistemas de IA que as equipes conseguem inspecionar, reproduzir e operar, e ensino quem quer construir o próprio produto com IA. São 20 anos de tecnologia, 12 deles só com inteligência artificial.",
-  role: "Especialista em IA",
+  role: "Engenheiro de IA",
 };
+
+/** Textos dos produtos, na mesma ordem de `products` em portfolio.ts. */
+export const productText: { id: string; kind: string; summary: string; tech: string[] }[] = [
+  {
+    id: "cerebro",
+    kind: "Agente de IA pessoal · desktop e web",
+    summary:
+      "Um agente de IA que trabalha pelo cliente no próprio computador e no navegador: navega em sites, responde WhatsApp e Instagram, roda rotinas agendadas e cria imagem, vídeo e voz.",
+    tech: [
+      "App desktop em Electron com o agente Hermes por baixo: chamada de ferramentas, servidores MCP, skills, memória e tarefas longas, além de acesso remoto por qualquer navegador.",
+      "Servidor de LLM próprio: Qwen (27B) em vLLM atrás de uma API compatível com OpenAI, com pesos FP8, decodificação especulativa e fila de pedidos em GPUs alugadas.",
+      "Um vigia de GPU que aluga máquinas mais baratas, testa sozinho e troca de máquina quando a GPU em uso cai.",
+      "Um roteador de modelos invisível: o Qwen faz a maior parte do trabalho, modelos de fronteira só planejam os pedidos difíceis e recusas voltam para o Qwen.",
+      "Mídia e voz: geração de imagem e vídeo, clonagem de voz local (OpenVoice, XTTS) e transcrição com Whisper.",
+      "Planos, webhooks de checkout e uma VM na nuvem criada para cada cliente.",
+    ],
+  },
+  {
+    id: "luar",
+    kind: "Plataforma de atendimento omnicanal com agentes de IA",
+    summary:
+      "Uma caixa de entrada única para WhatsApp, Instagram e outros canais, onde agentes de IA de nicho atendem o cliente e passam a conversa para uma pessoa quando precisa.",
+    tech: [
+      "Kernel de agentes em FastAPI e LangGraph com execução efêmera por conversa.",
+      "Gateway de modelos multiempresa: cada empresa conecta os próprios provedores de modelo.",
+      "Filas, Kanban e console de super admin sobre uma caixa de entrada baseada no Chatwoot.",
+      "Deploy só por release, por um repositório central de infraestrutura.",
+    ],
+  },
+  {
+    id: "caixai",
+    kind: "PDV e ERP para o pequeno varejo",
+    summary:
+      "Frente de caixa, estoque, pedidos, equipe e financeiro para lojas, restaurantes e farmácias, funcionando offline no balcão e na nuvem com as mesmas regras.",
+    tech: [
+      "TypeScript de ponta a ponta: uma só API (Hono, Kysely) roda na nuvem em Postgres com segurança por linha e no desktop (Tauri) em SQLite, com sincronização.",
+      "Documentos fiscais conferidos nos validadores oficiais.",
+      "Pagamento com cartão em maquininhas Smart POS integrado à venda.",
+      "Assistente de IA pelo mesmo gateway de modelos do Cérebro Pro.",
+    ],
+  },
+];
 
 export const stats = [
   { value: "20", label: "anos em tecnologia, 12 deles só com inteligência artificial" },
