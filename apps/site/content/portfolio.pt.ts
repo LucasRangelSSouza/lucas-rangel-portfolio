@@ -194,15 +194,21 @@ export const careerText: RolePt[] = [
   {
     company: "Quality Digital",
     summary:
-      "Engenharia de IA em uma consultoria de tecnologia: sistemas multiagente com Agno e agentes Hermes, levados do protótipo à produção com recuperação de contexto, avaliação, observabilidade e controle de custo.",
-    results: ["Agentes de IA saindo do protótipo para a produção em um só fluxo de engenharia, com avaliação e observabilidade embutidas.", "Padrões de agentes reutilizáveis (ferramentas, memória, bases de conhecimento) compartilhados entre projetos de clientes."],
+      "Engenharia de IA em uma consultoria de tecnologia: arquitetura dos produtos de IA da própria Quality (Decipher, Traction e Transpiler), projetos de ML e IA para clientes e sistemas multiagente com Agno e agentes Hermes.",
+    results: [
+      "Um assistente financeiro que só responde com dados governados do lake, nunca com números do prompt.",
+      "Falhas de acessibilidade achadas por varredura diária e corrigidas por pull requests do agente, revisados e aprovados por uma pessoa.",
+    ],
     area: "Engenharia de IA",
     sector: "Consultoria de tecnologia",
     highlights: [
-      "Sistemas multiagente com Agno: agentes, times, ferramentas, memória e bases de conhecimento com RAG.",
-      "Agentes Hermes em produção: chamada de ferramentas, integrações MCP, skills e tarefas longas.",
-      "Soluções com LLM, RAG e bancos vetoriais, com avaliação, rastreamento e controle de custo de tokens.",
-      "Agentes integrados a pipelines de dados (Python, SQL, Airflow), com CI/CD para prompts, modelos e agentes.",
+      "Decipher: orquestrador serverless que direciona cada cliente para os próprios agentes, e uma vertical de finanças com agentes de planejamento, análise, gráfico e relatório sobre um lake bronze, silver e gold (Glue, Athena, SageMaker).",
+      "Traction: skill de acessibilidade para lojas VTEX IO. Varreduras diárias com Playwright e axe-core abrem cards no Jira, um agente de código no ECS corrige e abre pull request, e todo pull request passa por revisão de acessibilidade.",
+      "Sistemas multiagente com Agno e agentes Hermes: chamada de ferramentas, integrações MCP, skills, memória e bases de conhecimento com RAG.",
+      "Transpiler: núcleo agnóstico que moderniza código legado (COBOL, Delphi, SAS, PHP) para Python, Java ou Databricks, com skills e desenvolvimento guiado por spec.",
+      "ML e IA para clientes: recomendador em duas etapas para um supermercado online europeu (SageMaker Pipelines, DeepFM, DIN), recomendação de bomboniere em entretenimento, volume de pilhas por imagens de drone, previsão de vendas sobre data lake e revisão de preços com LLM.",
+      "Travas para agentes: lista de repositórios permitidos, modo sugestão antes do modo pull request, teste de regressão visual e merge humano.",
+      "Arquitetura e estimativa de esforço de produtos de IA apresentadas ao time de inovação.",
     ],
   },
   {
