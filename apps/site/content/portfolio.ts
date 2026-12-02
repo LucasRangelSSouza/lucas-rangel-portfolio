@@ -275,7 +275,7 @@ export const career: Role[] = [
   {
     company: "Quality Digital",
     short: "Quality",
-    logo: "/logos/quality.svg",
+    logo: "/logos/quality.png",
     summary:
       "AI engineering at a technology consultancy: architecture of Quality's own AI products (Decipher, Traction and Transpiler), ML and AI projects for clients, and multi-agent systems built with Agno and Hermes agents.",
     results: [
